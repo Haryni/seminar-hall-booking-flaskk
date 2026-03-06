@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Seminar Hall Booking{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="hero">
+        <h1>Welcome to Seminar Hall Booking System</h1>
+        <p>Manage your seminar hall bookings efficiently</p>
+    </div>
+
+    {% if 'user_id' not in session %}
+    <div class="feature-cards">
+        <div class="card">
+            <h2>For Professors</h2>
+            <p>Book seminar halls for your events and seminars</p>
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Register as Professor</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        </div>
+
+        <div class="card">
+            <h2>For Hall Admins</h2>
+            <p>Manage bookings for your seminar hall</p>
+            <a href="{{ url_for('register_hall_admin') }}" class="btn btn-primary">Register as Hall Admin</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        </div>
+
+        <div class="card">
+            <h2>For Main Admin</h2>
+            <p>Manage the entire system and approvals</p>
+            <a href="{{ url_for('login') }}" class="btn btn-primary">Admin Login</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="feature-cards">
+        <div class="card">
+            <h2>System Overview</h2>
+            <p>This system helps manage seminar hall bookings across the college.</p>
+            <!-- Content based on user role will be shown from their dashboard -->
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

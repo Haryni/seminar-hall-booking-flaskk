@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Professor Dashboard - Seminar Hall Booking{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Professor Dashboard</h1>
+    
+    <div class="dashboard-actions">
+        <a href="{{ url_for('book_hall') }}" class="btn btn-primary">+ New Booking Request</a>
+    </div>
+
+    <div class="dashboard-stats">
+        {% set pending = bookings|selectattr('status', 'equalto', 'pending')|list %}
+        {% set approved = bookings|selectattr('status', 'equalto', 'approved')|list %}
+        {% set rejected = bookings|selectattr('status', 'equalto', 'rejected')|list %}
+        
+        <div class="stat-card">
+            <h3>{{ pending|length }}</h3>
+            <p>Pending Bookings</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ approved|length }}</h3>
+            <p>Approved Bookings</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ rejected|length }}</h3>
+            <p>Rejected Bookings</p>
+        </div>
+    </div>
+
+    <div class="bookings-section">
+        <h2>Your Booking Requests</h2>
+        
+        {% if bookings %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Hall</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                        <tr class="status-{{ booking.status }}">
+                            <td>{{ booking.event_name }}</td>
+                            <td>{{ booking.hall.name }}</td>
+                            <td>{{ booking.event_date.strftime('%Y-%m-%d') }} at {{ booking.event_time.strftime('%H:%M') }}</td>
+                            <td>
+                                <span class="badge badge-{{ booking.status }}">{{ booking.status.upper() }}</span>
+                            </td>
+                            <td>
+                                <a href="{{ url_for('view_booking_professor', booking_id=booking.id) }}" class="btn btn-small btn-secondary">View</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty-state">No bookings yet. <a href="{{ url_for('book_hall') }}">Create one now!</a></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

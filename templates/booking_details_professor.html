@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Details - Seminar Hall Booking{% endblock %}
+
+{% block content %}
+<div class="details-container">
+    <a href="{{ url_for('professor_dashboard') }}" class="btn btn-small btn-secondary" style="margin-bottom: 20px;">← Back</a>
+    
+    <div class="detail-box">
+        <h1>{{ booking.event_name }}</h1>
+        
+        <div class="status-badge">
+            <span class="badge badge-{{ booking.status }}">{{ booking.status.upper() }}</span>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <label>Seminar Hall:</label>
+                <p>{{ booking.hall.name }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Event Date:</label>
+                <p>{{ booking.event_date.strftime('%B %d, %Y') }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Event Time:</label>
+                <p>{{ booking.event_time.strftime('%H:%M') }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Department:</label>
+                <p>{{ booking.department }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Purpose:</label>
+                <p>{{ booking.purpose }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Status:</label>
+                <p>{{ booking.status.upper() }}</p>
+            </div>
+
+            {% if booking.rejection_reason %}
+                <div class="detail-item">
+                    <label>Rejection Reason:</label>
+                    <p class="rejection-reason">{{ booking.rejection_reason }}</p>
+                </div>
+            {% endif %}
+
+            <div class="detail-item">
+                <label>Submitted on:</label>
+                <p>{{ booking.created_at.strftime('%B %d, %Y at %H:%M') }}</p>
+            </div>
+
+            {% if booking.document_filename %}
+                <div class="detail-item">
+                    <label>Attached Document:</label>
+                    <p>
+                        <a href="{{ url_for('download_document_professor', booking_id=booking.id) }}" class="btn btn-small btn-primary">
+                            📥 Download {{ booking.document_filename }}
+                        </a>
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

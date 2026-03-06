@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Seminar Halls{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <a href="{{ url_for('main_admin_dashboard') }}" class="btn btn-small btn-secondary" style="margin-bottom: 20px;">← Back</a>
+    
+    <h1>Seminar Halls Management</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Hall Name</th>
+                <th>Capacity</th>
+                <th>Admin Assigned</th>
+                <th>Status</th>
+                <th>Total Bookings</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for hall in halls %}
+                <tr>
+                    <td>{{ hall.name }}</td>
+                    <td>{{ hall.capacity }} seats</td>
+                    <td>{{ hall.hall_admin.username if hall.hall_admin else 'Not assigned' }}</td>
+                    <td>
+                        {% if hall.is_approved %}
+                            <span class="badge badge-approved">APPROVED</span>
+                        {% else %}
+                            <span class="badge badge-pending">PENDING</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ hall.bookings|length }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

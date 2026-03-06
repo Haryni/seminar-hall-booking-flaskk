@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Details - Hall Admin View{% endblock %}
+
+{% block content %}
+<div class="details-container">
+    <a href="{{ url_for('hall_admin_dashboard') }}" class="btn btn-small btn-secondary" style="margin-bottom: 20px;">← Back</a>
+    
+    <div class="detail-box">
+        <h1>{{ booking.event_name }}</h1>
+        
+        <div class="status-badge">
+            <span class="badge badge-{{ booking.status }}">{{ booking.status.upper() }}</span>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <label>Professor:</label>
+                <p>{{ booking.professor.username }} ({{ booking.professor.email }})</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Event Date & Time:</label>
+                <p>{{ booking.event_date.strftime('%B %d, %Y') }} at {{ booking.event_time.strftime('%H:%M') }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Department:</label>
+                <p>{{ booking.department }}</p>
+            </div>
+
+            <div class="detail-item">
+                <label>Purpose:</label>
+                <p>{{ booking.purpose }}</p>
+            </div>
+
+            {% if booking.document_filename %}
+                <div class="detail-item">
+                    <label>Supporting Document:</label>
+                    <p>
+                        <a href="{{ url_for('download_document_admin', booking_id=booking.id) }}" class="btn btn-small btn-primary">
+                            📥 Download {{ booking.document_filename }}
+                        </a>
+                    </p>
+                </div>
+            {% endif %}
+
+            <div class="detail-item">
+                <label>Submitted on:</label>
+                <p>{{ booking.created_at.strftime('%B %d, %Y at %H:%M') }}</p>
+            </div>
+        </div>
+
+        {% if booking.status == 'pending' %}
+            <div class="action-section">
+                <h3>Take Action</h3>
+                
+                <form method="POST" class="inline-form">
+                    <button type="submit" formaction="{{ url_for('approve_booking', booking_id=booking.id) }}" class="btn btn-success">✓ Approve Booking</button>
+                </form>
+
+                <form method="POST" class="inline-form">
+                    <div class="reject-form">
+                        <textarea name="rejection_reason" placeholder="Provide reason for rejection" required></textarea>
+                        <button type="submit" formaction="{{ url_for('reject_booking', booking_id=booking.id) }}" class="btn btn-danger">✗ Reject Booking</button>
+                    </div>
+                </form>
+            </div>
+        {% elif booking.status == 'rejected' %}
+            <div class="detail-item">
+                <label>Rejection Reason:</label>
+                <p class="rejection-reason">{{ booking.rejection_reason }}</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
